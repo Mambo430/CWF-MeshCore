@@ -1,604 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Florida MeshCore</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Standard favicon (PNG) -->
-  <link rel="icon" type="image/png" sizes="32x32" href="img/flmc_logo.png">
-
-  <!-- 16×16 fallback for older browsers -->
-  <link rel="icon" type="image/png" sizes="16x16" href="img/flmc_logo.png">
-
-  <!-- Optional: 32×32 for high‑density screens -->
-  <link rel="icon" type="image/png" sizes="64x64" href="img/flmc_logo.png">
-
-  <!-- Apple / iOS touch icon (optional) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="img/flmc_logo.png">
-
-  <!-- Windows tiles (optional) -->
-  <meta name="msapplication-TileImage" content="img/flmc_logo.png">
-  <meta name="msapplication-TileColor" content="#ffffff">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@700&display=swap"
-        rel="stylesheet">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-..."
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-
-  <!-- GitHub Button JS -->
-  <script async defer src="https://buttons.github.io/buttons.js"></script>
-
-  <!-- Style -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A starting point for MeshCore radio, Florida settings, community tools, and local support.">
+  <title>Florida MeshCore | Stay connected, together</title>
+  <link rel="icon" href="img/flmc_logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<header>
-  <nav class="navbar">
-    <div class="logo">
-      <img src="img/flmc_logo.png" alt="Florida MeshCore logo" />
-      Florida MeshCore
-    </div>
-
-    <!--  Hamburger button (checkbox hack) -->
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
-    <label for="nav-toggle" class="menu-icon">
-      <!-- Three bars -->
-      <span></span>
-      <span></span>
-      <span></span>
-    </label>
-
-    <!-- The navigation links -->
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#region">Region</a></li>
-      <li><a href="#participate">Participate</a></li>
-      <li><a href="#channels">Channels</a></li>   <!-- fixed -->
-      <li><a href="#roles">Roles</a></li>
-      <li><a href="#member-projects">Member Projects</a></li>
-      <li><a href="#mqtt-config">MQTT Config</a></li>
-      <li><a href="#get-started">Get Started</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#use-cases">Use Cases</a></li>
-      <li><a href="#community">Community</a></li>
-    </ul>
-    
-        <!-- GitHub “Star” button stays on the right -->
-    <div class="github-btn">
-      <a class="github-button"
-         href="https://github.com/meshcore-dev/MeshCore"
-         data-icon="octicon-star"
-         data-size="large"
-         data-show-count="true"
-         aria-label="Star meshcore-dev/MeshCore on GitHub">
-        Star
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Florida MeshCore home">
+        <img src="img/flmc_logo.png" alt="" width="44" height="44">
+        <span>FLORIDA <strong>MESHCORE</strong></span>
       </a>
+      <nav aria-label="Main navigation">
+        <a href="get-started.html">Start here</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="settings.html">Florida settings</a>
+        <a href="guides.html">Operator guides</a>
+        <a href="tools.html">Maps &amp; tools</a>
+        <a href="community.html">Community</a>
+        <a href="find.html">Find information</a>
+      </nav>
     </div>
-    
-  </nav>
+  </header>
 
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <h1>MeshCore – Decentralised LoRa Mesh in Florida</h1>
-      <p>Build resilient, off‑grid communications across Florida and beyond.</p>
-      <a href="#get-started" class="btn primary">Start your first node</a>
+  <main id="main">
+    <section class="hero" id="about">
+      <span id="hero"></span>
+      <div class="container hero-content">
+        <p class="eyebrow light"><span class="status-dot"></span> BUILT BY FLORIDA, FOR FLORIDA</p>
+        <h1>Stay connected.<br><em>Even off the grid.</em></h1>
+        <p class="hero-copy">A community-powered radio network connecting people across Florida where coverage is available. No cell service required. No radio experience needed to get started.</p>
+        <div class="actions">
+          <a class="button button-primary" href="get-started.html">Get started <span aria-hidden="true">→</span></a>
+          <a class="button button-outline" href="tools.html">Explore the network <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-footnote">LOCAL KNOWLEDGE <span>✦</span> COMMUNITY CONNECTION <span>✦</span> OPEN TECHNOLOGY</p>
+      </div>
+    </section>
+
+    <section class="intro-band" aria-label="Quick introduction">
+      <div class="container intro-grid">
+        <p class="eyebrow">A DIFFERENT WAY TO CONNECT</p>
+        <p>Small radios. A shared network. <strong>People helping people stay connected.</strong></p>
+        <a class="text-link" href="get-started.html#how-it-works">How it works <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="get-started">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">FIND YOUR WAY</p><h2>Start wherever you are.</h2></div>
+          <p>Whether you just heard about mesh or are ready to build, there is a place for you here.</p>
+        </div>
+        <div class="card-grid three">
+          <article class="card path-card">
+            <span class="card-number">01 / NEW HERE</span>
+            <h3>Get on the mesh</h3>
+            <p>Learn the basics, choose a compatible radio, and send your first message.</p>
+            <a class="text-link" href="get-started.html">Your first steps <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card path-card">
+            <span class="card-number">02 / GET CONNECTED</span>
+            <h3>Set up for Florida</h3>
+            <p>Find the community's radio settings and understand what they mean.</p>
+            <a class="text-link" href="settings.html">See the settings <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card path-card">
+            <span class="card-number">03 / EXPLORE</span>
+            <h3>See the network</h3>
+            <p>Explore live activity, check your reach, and learn where coverage has been mapped.</p>
+            <a class="text-link" href="tools.html">Find a tool <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="features">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">THE SHORT VERSION</p>
+          <h2>What is MeshCore?</h2>
+          <p class="lead">MeshCore uses small, low-power LoRa radios to exchange messages over the air.</p>
+          <p>Your radio can communicate directly with another radio in range. Community-operated repeaters can help messages travel farther, depending on placement and network availability.</p>
+          <a class="text-link" href="get-started.html#how-it-works">Learn the basics <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="fact-list">
+          <div><span>01</span><p><strong>Independent by design</strong><br>Radio messages do not need a cellular or internet connection.</p></div>
+          <div><span>02</span><p><strong>Better together</strong><br>Local operators build, maintain, and expand the network.</p></div>
+          <div><span>03</span><p><strong>Practical, not magic</strong><br>Coverage depends on terrain, antennas, equipment, and available repeaters.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="region">
+      <div class="container section-heading">
+        <div><p class="eyebrow">EXPLORE FLORIDA</p><h2>One community. Many ways to connect.</h2></div>
+        <div>
+          <p>Watch activity on the live map, explore measured coverage, or find help from other operators.</p>
+          <div class="actions"><a class="button button-dark" href="tools.html">Explore maps &amp; tools <span aria-hidden="true">→</span></a><a class="text-link" href="community.html">Meet the community <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tinted" id="community">
+      <div class="container">
+        <p class="eyebrow">MORE TO EXPLORE</p>
+        <h2>Looking for something specific?</h2>
+        <div class="card-grid three">
+          <article class="card">
+            <h3 id="roles">Learn &amp; connect</h3>
+            <p><a id="faq" href="get-started.html">Beginner questions and node roles</a><br><a href="hardware.html">Choose a radio</a><br><a id="channels" href="settings.html#channels">Channels and privacy</a><br><a id="use-cases" href="get-started.html#how-it-works">How MeshCore works</a></p>
+          </article>
+          <article class="card">
+            <h3 id="participate">Help the network</h3>
+            <p><a href="tools.html#participate">Contribute to coverage mapping</a><br><a href="guides.html#repeater">Set up a repeater</a><br><a href="guides.html#observer">Set up an observer</a></p>
+          </article>
+          <article class="card">
+            <h3 id="member-projects">Community resources</h3>
+            <p><a href="community.html#projects">Community projects</a><br><a id="mqtt-config" href="community.html#observer">Observer and MQTT resources</a><br><a href="preparedness.html">Preparedness &amp; emergency management</a><br><a href="find.html">Find information</a><br><a href="community.html#join">Find local support</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="notice container" aria-label="Important safety information">
+      <strong>Preparedness starts with a plan.</strong>
+      <p>MeshCore is an experimental, community-operated resource. Coverage and delivery are not guaranteed. Do not rely on it as your only means of emergency communication; use 911 and official emergency channels when available.</p>
+      <p><a href="preparedness.html">Read the preparedness guide</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>FLORIDA MESHCORE</strong><p>Community-powered communication, across the Sunshine State.</p></div>
+      <div class="footer-links"><a href="https://meshcore.io/">Official MeshCore</a><a href="https://discord.com/invite/floridamesh">Florida Mesh Discord</a><a href="https://www.nhc.noaa.gov/">National Hurricane Center</a><a href="https://github.com/Mambo430/CWF-MeshCore">Site source</a></div>
     </div>
-  </section>
-</header>
-
-<main>
-  <!-- About -->
-  <section id="about" class="section">
-    <h2>What is MeshCore?</h2>
-    <p>
-      MeshCore is a lightweight, portable C++ library that enables multi‑hop packet routing for embedded projects using LoRa and other packet radios. It’s built for developers who want resilient, decentralised networks that work without the internet.
-    </p>
-    <p>
-      <strong>Mission</strong>: Build the most reliable and secure decentralised mesh radio system that anyone can use. Focus on <em>security, reliability, and efficiency.</em>
-    </p>
-  </section>
-
-  <!-- Features -->
-  <section id="features" class="section features">
-    <h2>Key Features</h2>
-    <div class="grid">
-      <article>
-        <i class="fa-solid fa-route"></i>
-        <h3>Multi‑Hop Routing</h3>
-        <p>Extend range beyond a single radio’s reach. Configurable hop limits keep traffic efficient.</p>
-      </article>
-      <article>
-        <i class="fa-solid fa-battery-half"></i>
-        <h3>Low‑Power</h3>
-        <p>Ideal for battery‑powered or solar‑powered devices. Minimises energy usage while staying connected.</p>
-      </article>
-      <article>
-        <i class="fa-solid fa-shield-halved"></i>
-        <h3>Security</h3>
-        <p>End‑to‑end encryption, anti‑replay protection, and a self‑healing network guarantee privacy.</p>
-      </article>
-      <article>
-        <i class="fa-solid fa-hardware"></i>
-        <h3>Hardware‑agnostic</h3>
-        <p>Supports Heltec, RAK Wireless, and other LoRa radios. Flash pre‑built binaries via ESPTool.</p>
-      </article>
-      <article>
-        <i class="fa-solid fa-satellite-dish"></i>
-        <h3>Decentralised & Resilient</h3>
-        <p>No central server or internet. The network heals itself after node failures.</p>
-      </article>
-      <article>
-        <i class="fa-solid fa-gear"></i>
-        <h3>Easy to Deploy</h3>
-        <p>Pre‑built example applications and clear docs let you ship a node in minutes.</p>
-      </article>
-    </div>
-  </section>
-
-<!-- Florida focus -->
-<section id="region" class="section">
-  <h2>MeshCore in Florida</h2>
-
-  <p>
-    The Florida community has a thriving network of hobbyists, emergency‑response teams
-    and IoT enthusiasts who use MeshCore to stay connected in remote beaches, forests, and during storms.
-    Below is a quick snapshot of the region’s coverage and how you can get involved.
-  </p>
-
-  <!-- ----------  MAP ---------- -->
-  <div class="region-map">
-    <!-- Clickable map that opens the live coverage map -->
-    <a href="https://map.meshcore.io/?zoom=8&lat=27.9726&lon=-81.4362&cluster=9"
-       target="_blank" rel="noopener noreferrer">
-      <img src="img/cwf_map.png"
-           alt="Florida MeshCore Map"
-           loading="lazy">
-    </a>
-  </div>
-
-  <!-- ----------  ADDITIONAL LINKS ---------- -->
-  <div class="map-links">
-    <a href="https://live.mc.flmesh.us"
-       target="_blank" rel="noopener noreferrer"
-       class="btn secondary">Live Map</a>
-    
-    <a href="https://fl.meshmapper.net"
-       target="_blank" rel="noopener noreferrer"
-       class="btn secondary">Coverage Map</a>
-
-    <!-- Add an Observer -->
-    <a href="https://analyzer.letsmesh.net/observer/onboard"
-       target="_blank" rel="noopener noreferrer"
-       class="btn secondary">Add an Observer</a>
-    
-    <!-- <a href="https://analyzer.letsmesh.net/status/observers?region=JAX,PGD,PPM,TPA,SRQ,RSW"
-       target="_blank" rel="noopener noreferrer"
-       class="btn secondary">Observer Status</a>
-    
-    <a href="https://analyzer.letsmesh.net/nodes/prefix-utilization?region=JAX,PGD,PPM,TPA,SRQ,RSW"
-       target="_blank" rel="noopener noreferrer"
-       class="btn secondary">Pub Key Prefixes</a>
-    -->
-    
-    <!-- <a href="https://gessaman.com/mc-keygen/"
-       target="_blank" rel="noopener noreferrer"
-       class="btn secondary">MeshCore Key Gen</a>
-    -->
-    
-    <!--<a href="https://map.mc.flmesh.us/howto"
-       target="_blank" rel="noopener noreferrer"
-       class="btn secondary">How to Wardrive (Legacy)</a>
-    -->
-    
-  </div>
-
-</section>
-
-<!-- ── REGION MAP CALL‑TO‑ACTION ── -->
-<section id="participate" class="section" aria-labelledby="participate-title" role="region">
-  <h2>
-    Help Map Your Region
-    <span class="badge-new" aria-label="New">New</span>
-  </h2>
-
-  <!-- Intro: explicitly call out that this is the *new* workflow -->
-  <p class="new-instructions">
-    <strong>This is the **new** way to wardrive and add coverage to the updated Florida Coverage Map.</strong>
-  </p>
-
-  <p>
-    Want to add coverage on the map by wardriving? Below are the ways to participate.
-  </p>
-
-  <p>
-    <strong>Do not see your region on the map?</strong><br>
-    Go to <a href="https://fl.meshmapper.net/" target="_blank">https://fl.meshmapper.net/</a>, click the
-    <strong>About</strong> button on the top right, and click <strong>Onboard Your Region</strong>.
-  </p>
-
-  <p>
-    More information with onboarding your region can be found at
-    <a href="https://wiki.meshmapper.net/onboarding/" target="_blank">
-      https://wiki.meshmapper.net/onboarding/
-    </a>.
-  </p>
-
-  <!-- 👉 Get the App -->
-  <h3>Get the App</h3>
-  <ul class="app-links">
-    <li><strong>iOS:</strong><a href="https://apps.apple.com/us/app/meshmapper/id6758073991" target="_blank">Get it on the App Store</a></li>
-    <li><strong>Android:</strong><a href="https://play.google.com/store/apps/details?id=net.meshmapper.app" target="_blank">Get it on the Play Store</a></li> 
-    <li><strong>APK:</strong> Grab from <a href="https://github.com/MeshMapper/MeshMapper_Project/releases/" target="_blank">GitHub</a></li>
-  </ul>
-
-  <!-- 👉 Connect -->
-  <h3>Connect</h3>
-  <p>
-    Power on your <strong>MeshCore Companion</strong> → Open app → Tap <strong>Connect</strong> → Select via Bluetooth.
-  </p>
-
-  <!-- 👉 Mapping Modes -->
-  <h3>Mapping Modes</h3>
-  <ul class="mapping-modes">
-    <li><strong>Active</strong> – Sends messages to channel and listens for RX, limited slots per region to protect mesh load.</li>
-    <li><strong>Passive</strong> – Listens for mesh traffic and sends zero‑hop discovery requests.</li>
-  </ul>
-</section>
-
-<section id="channels" class="section">
-  <h2>Channels</h2>
-
-  <p>
-    The system automatically generates keys for hashtag topics, and these keys are provided to aid users whose devices cannot type the “#” symbol or perform the key calculation themselves.
-  </p>
-
-  <div class="md-typset__scrollwrap">
-    <div class="md-typeset__table">
-      <table class="radio-settings" style="width:100%; max-width:480px; border-collapse:collapse; margin-top:1rem;">
-        <thead>
-          <tr style="background:#f5f5f5;">
-            <th style="text-align:left; padding:8px; border:1px solid #ddd;">Topic</th>
-            <th style="text-align:left; padding:8px; border:1px solid #ddd;">Key</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="padding:8px; border:1px solid #ddd;">#emergency</td>
-            <td style="padding:8px; border:1px solid #ddd;">e1ad578d25108e344808f30dfdaaf926</td>
-          </tr>
-          <tr>
-            <td style="padding:8px; border:1px solid #ddd;">#hamradio</td>
-            <td style="padding:8px; border:1px solid #ddd;">83c8b01997654265938da8765cbc7db9</td>
-          </tr>
-          <tr>
-            <td style="padding:8px; border:1px solid #ddd;">#testing</td>
-            <td style="padding:8px; border:1px solid #ddd;">cde5e82cf515647dcb547a79a4f065d1</td>
-          </tr>
-          <tr>
-            <td style="padding:8px; border:1px solid #ddd;">#florida</td>
-            <td style="padding:8px; border:1px solid #ddd;">c44bd74eac2c81dcb6dfb217727b05cd</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-  
-  <!-- Roles & Radio Settings -->
-  <section id="roles" class="section">
-    <h2>Node Roles & Radio Settings</h2>
-
-    <!-- ----------  Roles ---------- -->
-    <h3>Roles</h3>
-    <ul class="roles-list" style="list-style-type:none; padding-left:0;">
-      <li><strong>Companion:</strong> Intended role for end‑user devices that provide an interface via the phone or web app (via BLE or USB).</li>
-      <li><strong>Repeater:</strong> Nodes in this role extend the range of a MeshCore network. They <em>do not</em> forward or retransmit every packet they receive.</li>
-      <li><strong>Room Server:</strong> Turns the node into a simple BBS server for sharing posts. Room servers store message history on them and push the stored messages to users, allowing roaming users to come back later and retrieve history.</li>
-      <li><strong>Room‑Repeater:</strong> A combination of Room Server and Repeater roles. Install the Room Server, then enable the repeater role via the <code>set repeat {on|off}</code> command.</li>
-    </ul>
-
-    <!-- ----------  Radio Settings ---------- -->
-    <h3>Radio Settings (USA/Canada – Recommended)</h3>
-    <p>Use these settings to connect to other nodes in our area. More information can be found in the <a href="https://meshcore.co.uk/docs" target="_blank" rel="noopener">MeshCore documentation</a>.</p>
-
-    <table class="radio-settings" style="width:100%; max-width:480px; border-collapse:collapse; margin-top:1rem;">
-      <thead>
-        <tr style="background:#f5f5f5;">
-          <th style="text-align:left; padding:8px; border:1px solid #ddd;">Setting</th>
-          <th style="text-align:left; padding:8px; border:1px solid #ddd;">Value</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding:8px; border:1px solid #ddd;">Frequency</td>
-          <td style="padding:8px; border:1px solid #ddd;">910.525 MHz</td>
-        </tr>
-        <tr>
-          <td style="padding:8px; border:1px solid #ddd;">Bandwidth</td>
-          <td style="padding:8px; border:1px solid #ddd;">62.5 kHz</td>
-        </tr>
-        <tr>
-          <td style="padding:8px; border:1px solid #ddd;">Spreading Factor</td>
-          <td style="padding:8px; border:1px solid #ddd;">7</td>
-        </tr>
-        <tr>
-          <td style="padding:8px; border:1px solid #ddd;">Coding Rate</td>
-          <td style="padding:8px; border:1px solid #ddd;">5</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-    <!-- Member Projects -->
-  <section id="member-projects" class="section">
-    <h2>Member Projects</h2>
-
-    <p>The MeshCore ecosystem is growing thanks to a handful of community‑built tools.  
-    Below is a quick snapshot of the most popular open‑source projects you can fork, use or contribute to.</p>
-
-    <ul class="project-list" style="list-style:none; padding-left:0;">
-      <!-- SAME EAS Alerter -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/Mambo430/MeshCore-SAME-EAS-Alerter"
-             target="_blank" rel="noopener">MeshCore SAME EAS Alerter</a>
-        </h3>
-        <p style="margin:0;">
-          A lightweight tool that forwards warnings, emergencies, or statements sent over the air to a local MeshCore network, without needing Wi‑Fi.  
-          It runs on a computer connected to an RTL SDR via USB and to a running MeshCore Companion node via serial or TCP.
-        </p>
-      </li>
-
-      <!--  Home Assistant integration -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/meshcore-dev/meshcore-ha"
-             target="_blank" rel="noopener">meshcore‑ha</a>
-        </h3>
-        <p style="margin:0;">
-          A custom Home Assistant integration that lets you **monitor and control** MeshCore mesh‑radio nodes directly from HA.  
-          It supports USB, BLE, and TCP connections, so you can bring your entire network into the same UI you already use for lights, sensors, etc.
-        </p>
-      </li>
-
-      <!-- meshcore‑cli -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/meshcore-dev/meshcore-cli"
-             target="_blank" rel="noopener">meshcore‑cli</a>
-        </h3>
-        <p style="margin:0;">
-          CLI tool to interact with a companion radio node (MeshCore client) over BLE, TCP or serial.  
-          Supports both interactive mode and scripted commands.  
-          Note: only companion radios can be reached (repeater serial interfaces are not supported).
-        </p>
-      </li>
-
-      <!-- meshcore_py -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/meshcore-dev/meshcore_py"
-             target="_blank" rel="noopener">meshcore_py</a>
-        </h3>
-        <p style="margin:0;">
-          Python library for interacting with MeshCore companion radio nodes.
-        </p>
-      </li>
-
-      <!-- meshcore-decoder -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/michaelhart/meshcore-decoder"
-             target="_blank" rel="noopener">meshcore‑decoder</a>
-        </h3>
-        <p style="margin:0;">
-          TypeScript library that decodes MeshCore mesh packets with full cryptographic support, using WebAssembly (WASM) for Ed25519 key derivation.
-        </p>
-      </li>
-
-      <!-- meshcore-mqtt-broker -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/michaelhart/meshcore-mqtt-broker"
-             target="_blank" rel="noopener">meshcore‑mqtt‑broker</a>
-        </h3>
-        <p style="margin:0;">
-          WebSocket‑based MQTT broker that authenticates clients via MeshCore public keys.
-        </p>
-      </li>
-
-      <!-- meshcoretomqtt -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/Cisien/meshcoretomqtt"
-             target="_blank" rel="noopener">meshcoretomqtt</a>
-        </h3>
-        <p style="margin:0;">
-          Python script that forwards MeshCore debug / packet‑capture data to an MQTT broker.  
-          Requires a MeshCore repeater to be connected to a Raspberry Pi (or similar) that runs Python.
-        </p>
-      </li>
-
-      <!-- packet‑capture -->
-      <li style="margin-bottom:1rem;">
-        <h3 style="margin:0 0 .25rem 0;">
-          <a href="https://github.com/agessaman/meshcore-packet-capture"
-             target="_blank" rel="noopener">meshcore‑packet‑capture</a>
-        </h3>
-        <p style="margin:0;">
-          Stand‑alone Python script for capturing and analysing packets from MeshCore Companion radios only.  
-          Connects via BLE, serial or TCP, writes structured data to console, file and optionally an MQTT broker.
-        </p>
-      </li>
-    </ul>
-  </section>
-
-    <!-- MQTT Server Configuration -->
-  <section id="mqtt-config" class="section">
-    <h2>MQTT Client Configuration</h2>
-
-    <p>
-      The following settings are used to connect to the public Florida MQTT broker that feeds the
-      Florida Live Map.  If you want to be added to the Live Map, add these environment variables to the bottom of your .env.local.
-      You can take a look at the
-      <a href="https://github.com/Mambo430/mesh-map/blob/main/support/.env.local.example"
-        target="_blank" rel="noopener">.env.local.example</a> file.
-    </p>
-
-    <pre class="code-block">
-# MQTT Broker 3 - Florida MQTT Broker (US)
-MCTOMQTT_MQTT3_ENABLED=true
-MCTOMQTT_MQTT3_SERVER=mcmqtt.jntconnections.com
-MCTOMQTT_MQTT3_PORT=443
-MCTOMQTT_MQTT3_TRANSPORT=websockets
-MCTOMQTT_MQTT3_USE_TLS=true
-MCTOMQTT_MQTT3_USE_AUTH_TOKEN=true
-MCTOMQTT_MQTT3_TOKEN_AUDIENCE=mcmqtt.jntconnections.com
-    </pre>
-  </section>
-
-  <!-- Get Started -->
-  <section id="get-started" class="section">
-    <h2>Get Started</h2>
-    <p>Ready to build your first MeshCore node?</p>
-    <div class="cta-grid">
-      <a href="https://meshcore.io" target="_blank" class="btn secondary">Official MeshCore Website</a>
-      <a href="https://github.com/meshcore-dev/MeshCore" target="_blank" class="btn secondary">GitHub Repo</a>
-      <a href="https://github.com/meshcore-dev/MeshCore/blob/main/docs/README.md" target="_blank" class="btn secondary">Documentation</a>
-      <a href="https://github.com/meshcore-dev/MeshCore/blob/main/examples" target="_blank" class="btn secondary">Examples</a>
-    </div>
-  </section>
-  
-   <!-- FAQ -->
-  <section id="faq" class="section">
-    <h2>Frequently Asked Questions</h2>
-
-    <p><strong>Q: What do you need to start using MeshCore?</strong></p>
-    <p>A: Everything you need for MeshCore is available at:</p>
-    <ul>
-      <li><a href="https://meshcore.io/" target="_blank" rel="noopener">Official MeshCore Website</a></li>
-      <li><a href="https://meshcore.io/flasher" target="_blank" rel="noopener">Firmware Flasher</a></li>
-      <li><a href="https://meshcore.io/#download" target="_blank" rel="noopener">Phone Client Applications</a></li>
-      <li><a href="https://github.com/ripplebiz/MeshCore" target="_blank" rel="noopener">MeshCore Firmware GitHub</a></li>
-    </ul>
-
-   <hr>
-
-    <p><strong>Hardware</strong></p>
-    <p>MeshCore is available on a variety of 433 MHz, 868 MHz and 915 MHz LoRa devices.  
-    Examples: Lilygo T‑Deck, T‑Pager, RAK Wireless WisBlock RAK4631 (19003, 19007, 19026), Heltec V3, Xiao S3 WIO, Xiao C3, Heltec T114, Station G2, Nano G2 Ultra, Seeed Studio T1000‑E.  
-    More devices are added regularly.</p>
-
-    <p>For an up‑to‑date list of supported devices, please go to <a href="https://meshcore.io/flasher" target="_blank" rel="noopener">https://meshcore.io/flasher</a>.</p>
-
-    <p>To use MeshCore without a phone as the client interface, you can run MeshCore on a Lilygo T‑Deck, T‑Deck Plus, T‑Pager, T‑Watch or T‑Display Pro.  
-    MeshCore Ultra firmware running on these devices is a complete off‑grid, secure communication solution.</p>
-
-    <hr>
-
-    <p><strong>Firmware</strong></p>
-    <p>MeshCore has four firmware types that are not available on other LoRa systems.  
-    (The detailed list is on the <a href="https://meshcore.io/flasher" target="_blank" rel="noopener">Firmware Flasher</a> page.)</p>
-
-    <p><strong>Companion Radio Firmware</strong></p>
-    <p>Companion radios are for connecting to the Android app or web app as a messenger client.  
-    Two companion radio firmware versions:</p>
-    <ul>
-      <li><strong>BLE Companion</strong> – runs on a supported LoRa device and connects to a smart device running the Android or iOS MeshCore client over BLE. <a href="https://meshcore.io/#download" target="_blank" rel="noopener">https://meshcore.io/#download</a></li>
-      <li><strong>USB Serial Companion</strong> – runs on a supported LoRa device and connects to a smart device or computer over USB Serial running the MeshCore web client. <a href="https://meshcore.liamcottle.net/#/" target="_blank" rel="noopener">https://meshcore.liamcottle.net/#/</a> <a href="https://client.meshcore.co.uk/tabs/devices" target="_blank" rel="noopener">https://client.meshcore.co.uk/tabs/devices</a></li>
-    </ul>
-
-    <hr>
-
-    <p><strong>Repeater</strong></p>
-    <p>Repeaters are used to extend the range of a MeshCore network.  
-    Repeater firmware runs on the same devices that run client firmware.  
-    A repeater forwards MeshCore packets only to the intended destination, not every packet it receives (unlike many other LoRa mesh systems).</p>
-
-    <p>A repeater can be remotely administered with a Lilygo T‑Deck running MeshCore firmware with remote‑admin features unlocked, or from a BLE Companion client connected to a smartphone running the MeshCore app.</p>
-
-    <hr>
-
-    <p><strong>Room Server</strong></p>
-    <p>A room server is a simple BBS‑style server for sharing posts.  
-    T‑Deck devices running MeshCore firmware or a BLE Companion client connected to a smartphone running the MeshCore app can connect to a room server.</p>
-
-    <p>Room servers store message history on the server and push stored messages to users.  
-    This lets roaming users come back later and retrieve message history—much like an email server.</p>
-
-    <p>When a client logs into a room server, the client will receive the last 32 unseen messages.  
-    While a room server can be set to “repeat on”, that mode is not recommended because it lacks the full set of repeater and remote‑admin features that only exist in the repeater firmware.</p>
-
-    <p>The recommendation is to run repeater and room server on separate devices for the best experience.</p>
-  </section>
-  
-  <!-- Use Cases -->
-  <section id="use-cases" class="section">
-    <h2>Use Cases</h2>
-    <ul>
-      <li>Off‑Grid communication for beachcombers, hunters, and hikers.</li>
-      <li>Emergency response & disaster recovery during hurricanes and flooding.</li>
-      <li>Tactical & security – military, law‑enforcement, private security.</li>
-      <li>IoT & sensor networks – relay remote data from buoys, weather stations, and wildlife trackers.</li>
-    </ul>
-  </section>
-
-  <!-- Community -->
-  <section id="community" class="section">
-    <h2>Community & Support</h2>
-    <p>
-      Join the open‑source community on <a href="https://meshcore.gg/" target="_blank">MeshCore Discord</a> (official).  
-      For region‑specific chatter, hop into the <a href="https://discord.com/invite/floridamesh" target="_blank">Florida‑Mesh Discord</a>.
-    </p>
-  </section>
-</main>
-
-  <!-- Back‑to‑Top button – appears only after you scroll down -->
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">
-    ↑ Top
-  </button>
-<script>
-  // Grab the button
-  const backToTopBtn = document.getElementById('backToTop');
-
-  // Threshold (in pixels) before the button appears
-  const SCROLL_THRESHOLD = 300;
-
-  /* --------‑ 1. Show / hide the button --------‑ */
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > SCROLL_THRESHOLD) {
-      backToTopBtn.classList.add('show');
-    } else {
-      backToTopBtn.classList.remove('show');
-    }
-  });
-
-  /* --------‑ 2. Click → scroll to top --------‑ */
-  backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });  
-</script>
-  
-<footer>
-  <p>&copy; 2025 Florida MeshCore. All rights reserved.</p>
-  <p>
-    <a href="https://github.com/meshcore-dev/MeshCore">GitHub</a> |
-    <a href="https://meshcore.io">Official Site</a> |
-    <a href="https://https://www.nhc.noaa.gov/" target="_blank">Florida Emergency Info</a>
-  </p>
-</footer>
+  </footer>
 </body>
 </html>

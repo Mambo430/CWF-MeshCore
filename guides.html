@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up and check MeshCore repeaters and Florida MQTT observers.">
+  <title>Operator guides | Florida MeshCore</title>
+  <link rel="icon" href="img/flmc_logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Florida MeshCore home"><img src="img/flmc_logo.png" alt="" width="44" height="44"><span>FLORIDA <strong>MESHCORE</strong></span></a>
+    <nav aria-label="Main navigation"><a href="get-started.html">Start here</a><a href="hardware.html">Hardware</a><a href="settings.html">Florida settings</a><a href="guides.html" aria-current="page">Operator guides</a><a href="tools.html">Maps &amp; tools</a><a href="community.html">Community</a><a href="find.html">Find information</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="page-hero"><div class="container">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Operator guides</p>
+      <p class="eyebrow">BUILD RESPONSIBLY</p><h1>Put your node to work.</h1>
+      <p class="lead">A practical starting point for Florida repeater and observer operators. New to MeshCore? <a href="get-started.html">Set up a companion first.</a></p>
+    </div></div>
+    <div class="container content-layout">
+      <div class="prose">
+        <section id="roles">
+          <h2>Choose a job for your radio</h2>
+          <p>A <strong>repeater</strong> forwards mesh traffic over radio. An <strong>observer</strong> reports received activity to online services over MQTT; this reporting does not itself extend radio coverage. Observer firmware can also repeat, but that is a separate choice. Coordinate with nearby operators before adding infrastructure.</p>
+          <div class="notice"><strong>Safety first.</strong><p>Get permission for installations. Follow electrical, battery, mounting, grounding, lightning-protection, and local radio requirements. Do not work on a roof, mast, or antenna during storms or near power lines. Use qualified help where appropriate.</p></div>
+        </section>
+        <section id="repeater">
+          <p class="eyebrow">GUIDE 01 / REPEATER</p><h2>Set up a repeater</h2>
+          <p>A useful repeater needs a reliable power source, an appropriate antenna, and a location that improves a real radio path. More repeaters are not automatically better: extra forwarding can add congestion.</p>
+          <h3>1. Plan the installation</h3>
+          <ol>
+            <li>Discuss the location and coverage need with the <a href="https://discord.com/invite/floridamesh">Florida community</a>. Consider nearby repeaters, terrain, obstructions, and access for maintenance.</li>
+            <li>Choose a <a href="hardware.html#repeater">supported radio</a>, a compatible <a href="hardware.html#antennas">915 MHz antenna</a>, suitable power, and an enclosure appropriate for the site. Connect the antenna before powering the radio.</li>
+            <li>For outdoor or solar sites, plan for heat, humidity, salt air, wind, water ingress, safe battery charging, shade, and maintenance. Follow manufacturer ratings; a solar panel alone does not guarantee year-round operation.</li>
+          </ol>
+          <h3>2. Flash and configure on the bench</h3>
+          <ol>
+            <li>Use the <a href="https://flasher.meshcore.io/">official flasher</a> to select your exact hardware and <strong>Repeater</strong> firmware. Follow its device-specific instructions. A full erase can remove an existing identity; do not erase an existing node without a verified backup and a reason.</li>
+            <li>Open the repeater setup option in the flasher or use the <a href="https://config.meshcore.io/">MeshCore configuration tool</a> with a supported browser and USB connection. Set a recognizable name and a strong, unique admin password; store it securely. Publish a location or owner contact only if you intend it to be public.</li>
+            <li>Select the USA/Canada recommended radio preset and verify the four values on the <a href="settings.html#radio">Florida settings page</a>. Set the path hash size to 2-byte as described in the <a href="settings.html#paths">Florida guidance</a>. Leave region scopes unset unless coordinated locally.</li>
+          </ol>
+          <p>For firmware that supports the standard repeater console, the equivalent Florida radio and path settings are below. Enter commands individually; check the current firmware documentation if a command is not recognized. Do not paste these into a companion's app chat.</p>
+          <pre tabindex="0" role="region" aria-label="Repeater configuration commands"><code>set radio 910.525,62.5,7,5
+set path.hash.mode 1
+reboot</code></pre>
+          <p>The command value <code>1</code> selects a <strong>2-byte</strong> path hash in the referenced firmware; it is not the byte count. Reboot after changing settings as instructed by your firmware.</p>
+          <h3>3. Verify before mounting</h3>
+          <p>Reconnect after reboot. Use the configuration tool or console to check the settings and firmware:</p>
+          <pre tabindex="0" role="region" aria-label="Repeater verification commands"><code>get radio
+get path.hash.mode
+get tx
+ver</code></pre>
+          <p>Check that <code>get radio</code> returns <code>910.525,62.5,7,5</code>, the path hash mode returns <code>1</code>, and transmit power is appropriate for the equipment and rules. Sync the repeater clock through its management interface. Discover it from a separate companion and confirm management access using the password you set. With a second operator, test whether it contributes a useful path; seeing a node on a map is not proof that it forwards traffic.</p>
+          <p>Once bench tests pass, install it safely, verify again from the intended locations, and monitor power, uptime, weatherproofing, and neighboring paths over time. Do not publish private contact details or exact locations without considering their exposure.</p>
+          <p class="source-note">References: <a href="https://areyoumeshingwith.us/docs/meshcore/configuration/">Florida Mesh configuration</a>, <a href="https://www.austinmesh.org/join/meshcore-setup/">Austin Mesh setup</a>, and <a href="https://meshcore.io/">MeshCore</a>. Reviewed December 11, 2026.</p>
+        </section>
+        <section id="observer">
+          <p class="eyebrow">GUIDE 02 / OBSERVER</p><h2>Set up a Florida observer</h2>
+          <p>For this path, use a supported Wi-Fi-capable device with <a href="https://observer.gessaman.com/">Observer firmware</a>, an antenna, stable power, and an internet connection. If your radio cannot run the firmware, the <a href="https://wiki.meshmapper.net/mqtt-main/">MeshMapper observer methods</a> describe separate-host alternatives.</p>
+          <h3>1. Choose a fixed site and flash</h3>
+          <ol>
+            <li>Place the radio where it can hear useful local traffic and maintain Wi-Fi. Coordinate a fixed location with local operators, especially if contributing to coverage mapping.</li>
+            <li>Open the <a href="https://observer.gessaman.com/?config=mqtt-observer">Observer flasher</a>, select MQTT Observer firmware and the exact device, and follow its instructions. Back up an existing identity first; a full erase can remove it.</li>
+            <li>Connect to the setup interface supported by your firmware. The <a href="https://observer.gessaman.com/docs.html">firmware guide</a> documents a USB serial console at 115200 baud and other configuration methods.</li>
+          </ol>
+          <h3>2. Set radio, Wi-Fi, and region</h3>
+          <ol>
+            <li>Give the observer a recognizable name. Apply the <a href="settings.html#radio">Florida radio settings</a>, and provide your Wi-Fi network and password through the setup interface.</li>
+            <li>Set <code>mqtt.iata</code> to the three-character code assigned to your local reporting region. Check <a href="https://fl.meshmapper.net/">Florida MeshMapper</a> or ask local operators which code applies; it is not the same setting as MeshCore flood region scope.</li>
+            <li>For a receive-only observer, turn repeating off unless operators have planned a useful repeater at that site: <code>set repeat off</code>. If this device already provides repeater coverage, coordinate before changing it.</li>
+          </ol>
+          <p>Do not post Wi-Fi passwords, broker credentials, or private keys in chat, screenshots, or the website. Location and packet reports may be published; review the destination's privacy policy before enabling them.</p>
+          <h3>3. Choose the Florida broker</h3>
+          <p>The firmware's <strong>flmesh</strong> preset targets <code>wss://mcmqtt.jntconnections.com:443</code> using device-signed JWT authentication. Use the preset rather than manually entering credentials. In a console, <code>get mqtt.presets</code> lists available presets. Firmware versions and available memory may limit active slots.</p>
+          <p>On a <strong>fresh installation</strong>, configure slot 1 for Florida and disable the other default analyzer slot if it is not wanted:</p>
+          <pre tabindex="0" role="region" aria-label="Observer broker commands"><code>set mqtt1.preset flmesh
+set mqtt2.preset none</code></pre>
+          <p>These commands replace the configuration in those slots. On an existing installation, inspect and record its current configuration first; only change the slots you intend to change. Fresh firmware may ship with other broker presets enabled, so review <em>all</em> configured slots and disable any destinations you do not want before connecting. Florida MeshCore does not provide support for LetsMesh.</p>
+          <p>For manual clients, the public host is <code>mcmqtt.jntconnections.com</code>, port <code>443</code>, using secure WebSockets and JWT authentication. Consult your client's documentation and the broker operator for the exact client-specific authentication and path; a hostname alone is not a complete configuration.</p>
+          <h3>4. Verify the connection and reports</h3>
+          <p>Reboot if required by the firmware, then check the radio, network, and broker status:</p>
+          <pre tabindex="0" role="region" aria-label="Observer verification commands"><code>get radio
+get link.status
+get mqtt.status</code></pre>
+          <p>Confirm the Florida slot is connected and that the region code is correct. A broker connection alone does not prove that reports are reaching a tool: allow time for nearby traffic, then check the <a href="https://analyzer.mc.flmesh.us/">Analyzer</a> or ask an operator to confirm your observer's reports. If the slot fails, check Wi-Fi, clock synchronization, firmware diagnostics, and board memory against the <a href="https://observer.gessaman.com/docs.html">firmware troubleshooting guide</a>.</p>
+          <div class="notice"><strong>Reporting options still need local confirmation.</strong><p>The precise Florida requirements for raw packets, transmitted packets, and neighbor reports have not yet been confirmed. Check with Florida operators before changing those settings or assuming all dashboard features will be available.</p></div>
+          <p>MeshMapper may require its own broker connection and the correct region code; a Florida broker connection alone does not guarantee mapping. See the <a href="https://wiki.meshmapper.net/mqtt-main/">MeshMapper MQTT documentation</a> and coordinate with your region. If adding another broker, check the device's active TLS slot and memory limits first.</p>
+          <p class="source-note">References: <a href="https://observer.gessaman.com/docs.html">Observer firmware documentation</a>, <a href="https://wiki.meshmapper.net/mqtt-firmware/">MeshMapper firmware guide</a>, and Florida broker information confirmed by the site operator. Reviewed December 11, 2026. Firmware behavior can change.</p>
+        </section>
+      </div>
+      <aside class="sidebar" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#roles">Choose a role</a><a href="#repeater">Repeater setup</a><a href="#observer">Florida observer setup</a></aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>FLORIDA MESHCORE</strong><p>Community-powered communication, across the Sunshine State.</p></div><div class="footer-links"><a href="https://meshcore.io/">Official MeshCore</a><a href="https://discord.com/invite/floridamesh">Florida Mesh Discord</a><a href="https://www.nhc.noaa.gov/">National Hurricane Center</a><a href="https://github.com/Mambo430/CWF-MeshCore">Site source</a></div></div></footer>
+</body>
+</html>

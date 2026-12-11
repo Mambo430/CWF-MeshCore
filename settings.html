@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Florida MeshCore radio settings, explanations, channels, and guidance on regional scopes.">
+  <title>Florida settings | Florida MeshCore</title>
+  <link rel="icon" href="img/flmc_logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Florida MeshCore home"><img src="img/flmc_logo.png" alt="" width="44" height="44"><span>FLORIDA <strong>MESHCORE</strong></span></a>
+    <nav aria-label="Main navigation"><a href="get-started.html">Start here</a><a href="hardware.html">Hardware</a><a href="settings.html" aria-current="page">Florida settings</a><a href="guides.html">Operator guides</a><a href="tools.html">Maps &amp; tools</a><a href="community.html">Community</a><a href="find.html">Find information</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="page-hero"><div class="container">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Florida settings</p>
+      <p class="eyebrow">A SHARED STARTING POINT</p>
+      <h1>Get on the same wavelength.</h1>
+      <p class="lead">Use the community's recommended settings to communicate with nearby Florida MeshCore operators.</p>
+    </div></div>
+    <div class="container content-layout">
+      <div class="prose">
+        <section id="radio">
+          <p class="eyebrow">RADIO PRESET</p><h2>Florida radio settings</h2>
+          <p>In the MeshCore app, choose the <strong>USA/Canada recommended</strong> preset (the label may vary by app version), then verify the values below. These are the current Florida community starting values, not a promise of coverage everywhere.</p>
+          <div class="table-wrap" role="region" aria-label="Florida radio settings table" tabindex="0"><table><thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Why it matters</th></tr></thead><tbody>
+            <tr><th scope="row">Frequency</th><td>910.525 MHz</td><td>Radios must use the same frequency to hear each other.</td></tr>
+            <tr><th scope="row">Bandwidth</th><td>62.5 kHz</td><td>Must match other radios on the local mesh.</td></tr>
+            <tr><th scope="row">Spreading factor</th><td>7</td><td>Must match; it affects the tradeoff between sensitivity and airtime.</td></tr>
+            <tr><th scope="row">Coding rate</th><td>5 (4/5)</td><td>Error correction trades airtime for resilience. Start with the community default.</td></tr>
+          </tbody></table></div>
+          <p>Unlike the first three values, coding rate can differ between compatible MeshCore radios. Higher coding rates can help some difficult links, but consume more airtime. Coordinate changes with experienced local operators rather than changing them as a first troubleshooting step.</p>
+          <p>Transmit power depends on the radio, antenna system, and applicable regulations. Follow the device manufacturer's guidance and local rules; more power is not a substitute for good placement.</p>
+          <p>For infrastructure setup and verification, see the <a href="guides.html">operator guides</a>.</p>
+        </section>
+        <section id="paths">
+          <h2>Path hash size</h2>
+          <p>Florida Mesh's configuration guide recommends a <strong>2-byte path hash</strong> to reduce collisions as the network grows. The setting controls how the originating node identifies hops in its paths; larger hashes leave less room for hops. Look for Path Hash Size in the app's network settings, and check with local operators if you are unsure.</p>
+        </section>
+        <section id="regions">
+          <h2>Region scopes</h2>
+          <p>Region scopes can limit how far flood traffic is forwarded. The <a href="https://areyoumeshingwith.us/docs/meshcore/regional-settings/">Florida Mesh regional guide</a> describes Florida's scope naming as still being worked out and advises leaving the default and channel scopes unset unless you understand your local network. An unsupported scope can keep your traffic from reaching repeaters.</p>
+          <p>Do not copy scope names or repeater commands from another state without coordinating locally.</p>
+        </section>
+        <section id="channels">
+          <h2>Channels &amp; privacy</h2>
+          <p>Start with the built-in <strong>Public</strong> channel. Florida operators also use hashtag channels such as <code>#testing</code>, <code>#florida</code>, <code>#hamradio</code>, and <code>#emergency</code>. Use the app's hashtag-channel option to join by name.</p>
+          <p>Hashtag channel keys are derived from the channel name: anyone who knows the name can join. Treat these channels as public. A channel named <code>#emergency</code> is not a substitute for calling 911 or contacting emergency services.</p>
+          <p>For a Health Check, follow the channel shown on the <a href="https://healthcheck.mc.flmesh.us/">dashboard</a> at the time of your test.</p>
+          <p class="source-note">References: <a href="https://areyoumeshingwith.us/docs/meshcore/regional-settings/">Florida Mesh regional settings</a> and <a href="https://areyoumeshingwith.us/docs/meshcore/configuration/">configuration guide</a>. Reviewed December 11, 2026. Confirm current local guidance before deploying infrastructure.</p>
+        </section>
+      </div>
+      <aside class="sidebar" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#radio">Radio preset</a><a href="#paths">Path hash size</a><a href="#regions">Region scopes</a><a href="#channels">Channels &amp; privacy</a></aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>FLORIDA MESHCORE</strong><p>Community-powered communication, across the Sunshine State.</p></div><div class="footer-links"><a href="https://meshcore.io/">Official MeshCore</a><a href="https://discord.com/invite/floridamesh">Florida Mesh Discord</a><a href="https://www.nhc.noaa.gov/">National Hurricane Center</a><a href="https://github.com/Mambo430/CWF-MeshCore">Site source</a></div></div></footer>
+</body>
+</html>
