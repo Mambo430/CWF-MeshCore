@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and search Florida MeshCore guides, settings, hardware, and community tools.">
+  <title>Find information | Florida MeshCore</title>
+  <link rel="icon" href="img/flmc_logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="search.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Florida MeshCore home"><img src="img/flmc_logo.png" alt="" width="44" height="44"><span>FLORIDA <strong>MESHCORE</strong></span></a>
+    <nav aria-label="Main navigation"><a href="get-started.html">Start here</a><a href="hardware.html">Hardware</a><a href="settings.html">Florida settings</a><a href="guides.html">Operator guides</a><a href="tools.html">Maps &amp; tools</a><a href="community.html">Community</a><a href="find.html" aria-current="page">Find information</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="page-hero"><div class="container">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Find information</p>
+      <p class="eyebrow">EXPLORE THE GUIDES</p><h1>What can we help you find?</h1>
+      <p class="lead">Browse the topics below or filter the directory by one or more words.</p>
+    </div></div>
+    <div class="container section">
+      <form class="topic-search" id="topic-search" role="search" hidden>
+        <label for="topic-query">Search topics</label>
+        <p id="search-help">Searches topic titles, descriptions, and keywords, not every word on the site.</p>
+        <input id="topic-query" type="search" autocomplete="off" placeholder="Try antenna, observer, or 910.525" aria-describedby="search-help">
+        <p id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+      <ul class="topic-list" id="topic-list">
+        <li class="card" data-keywords="new lora beginner meshcore meshtastic"><a href="get-started.html#how-it-works">MeshCore and LoRa basics</a><p>Understand radios, node roles, and how the network works.</p></li>
+        <li class="card" data-keywords="first setup flash phone bluetooth ble app"><a href="get-started.html#setup">Set up your first companion</a><p>Install firmware, connect the app, and send a first message.</p></li>
+        <li class="card" data-keywords="test troubleshoot help no message connection"><a href="get-started.html#test">Troubleshoot a connection</a><p>Check antennas, radio settings, and local reach.</p></li>
+        <li class="card" data-keywords="privacy encryption location safety channel"><a href="get-started.html#privacy">Safety and privacy</a><p>Understand public channels and communication limits.</p></li>
+        <li class="card" data-keywords="buy device radio 915 hardware options"><a href="hardware.html">Choose a radio</a><p>Compare beginner, compact, modular, and standalone devices.</p></li>
+        <li class="card" data-keywords="antenna coax connector sma rp-sma ipex cable"><a href="hardware.html#antennas">Antennas and accessories</a><p>Compare antenna options and check frequency and connectors.</p></li>
+        <li class="card" data-keywords="frequency 910.525 915 bandwidth 62.5 spreading sf7 coding cr5 preset us usa"><a href="settings.html#radio">Florida radio settings</a><p>Find the recommended preset and why its values matter.</p></li>
+        <li class="card" data-keywords="hash path collision 2-byte 1-byte"><a href="settings.html#paths">Path hash size</a><p>Learn about the Florida 2-byte recommendation.</p></li>
+        <li class="card" data-keywords="region scope scoping flood"><a href="settings.html#regions">Region scopes</a><p>Understand scopes and why local coordination matters.</p></li>
+        <li class="card" data-keywords="channel public hashtag florida testing emergency secret"><a href="settings.html#channels">Channels and privacy</a><p>Join channels and understand their privacy limitations.</p></li>
+        <li class="card" data-keywords="repeater setup solar firmware infrastructure"><a href="guides.html#repeater">Set up a repeater</a><p>Plan, configure, and test fixed radio infrastructure.</p></li>
+        <li class="card" data-keywords="observer mqtt flmesh broker mcmqtt iata wifi map"><a href="guides.html#observer">Set up a Florida observer</a><p>Configure Observer firmware and the Florida broker preset.</p></li>
+        <li class="card" data-keywords="live map nodes routes mqtt"><a href="tools.html#live-map">Florida Live Map</a><p>View reported node activity and routes.</p></li>
+        <li class="card" data-keywords="analyzer corescope packets nodes observers"><a href="tools.html#analyzer">Florida MeshCore Analyzer</a><p>Explore packet reports, nodes, and network analytics.</p></li>
+        <li class="card" data-keywords="health check testing reach test code coverage"><a href="tools.html#health-check">Mesh Health Check</a><p>See which selected observers hear a test message.</p></li>
+        <li class="card" data-keywords="meshmapper coverage map wardrive walking"><a href="tools.html#meshmapper">Florida MeshMapper</a><p>Explore community-collected coverage data.</p></li>
+        <li class="card" data-keywords="mapping wardriving onboard region contribute"><a href="tools.html#participate">Contribute coverage data</a><p>Learn about MeshMapper collection and region onboarding.</p></li>
+        <li class="card" data-keywords="emergency preparedness eoc disaster hurricane 911"><a href="preparedness.html">Preparedness and emergency management</a><p>Plan, practice, and understand the limits of community mesh.</p></li>
+        <li class="card" data-keywords="eoc agency organization exercise test evaluation"><a href="preparedness.html#organizations">Evaluate MeshCore for an organization</a><p>Plan exercises, review dependencies, and document results.</p></li>
+        <li class="card" data-keywords="community discord support help local"><a href="community.html#join">Find local support</a><p>Connect with Florida operators and the MeshCore community.</p></li>
+        <li class="card" data-keywords="projects mc-aprs alerter home assistant development"><a href="community.html#projects">Community projects</a><p>Explore gateways, integrations, and developer tools.</p></li>
+      </ul>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>FLORIDA MESHCORE</strong><p>Community-powered communication, across the Sunshine State.</p></div><div class="footer-links"><a href="https://meshcore.io/">Official MeshCore</a><a href="https://discord.com/invite/floridamesh">Florida Mesh Discord</a><a href="https://www.nhc.noaa.gov/">National Hurricane Center</a><a href="https://github.com/Mambo430/CWF-MeshCore">Site source</a></div></div></footer>
+</body>
+</html>

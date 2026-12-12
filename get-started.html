@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how MeshCore works and set up your first companion radio in Florida.">
+  <title>Get started | Florida MeshCore</title>
+  <link rel="icon" href="img/flmc_logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Florida MeshCore home"><img src="img/flmc_logo.png" alt="" width="44" height="44"><span>FLORIDA <strong>MESHCORE</strong></span></a>
+    <nav aria-label="Main navigation"><a href="get-started.html" aria-current="page">Start here</a><a href="hardware.html">Hardware</a><a href="settings.html">Florida settings</a><a href="guides.html">Operator guides</a><a href="tools.html">Maps &amp; tools</a><a href="community.html">Community</a><a href="find.html">Find information</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="page-hero"><div class="container">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Start here</p>
+      <p class="eyebrow">YOUR FIRST STEPS</p>
+      <h1>Welcome to the mesh.</h1>
+      <p class="lead">No radio background required. Here's what you need to know to get a companion radio connected and send a first message.</p>
+    </div></div>
+    <div class="container content-layout">
+      <div class="prose">
+        <section id="how-it-works">
+          <p class="eyebrow">01 / THE BASICS</p>
+          <h2>How does it work?</h2>
+          <p><strong>LoRa</strong> is a low-power radio technology that can send small amounts of data over long distances. <strong>MeshCore</strong> is software that uses radios to exchange messages directly and through community-operated repeaters.</p>
+          <p>A <strong>companion</strong> radio connects to an app, usually on your phone. A <strong>repeater</strong> is a separately configured radio that helps forward traffic. An <strong>observer</strong> listens and reports activity to internet-connected tools; it does not by itself extend radio coverage.</p>
+          <p>MeshCore and Meshtastic are different systems: even on similar hardware, their networks cannot communicate with each other. Radio coverage varies; maps only show what has been observed or estimated, not a guarantee of service.</p>
+        </section>
+        <section id="what-you-need">
+          <p class="eyebrow">02 / GET READY</p>
+          <h2>What you'll need</h2>
+          <ul>
+            <li>A <strong>MeshCore-supported radio</strong> for the US 915 MHz band, with an appropriate antenna. Check the exact model and frequency before buying.</li>
+            <li>A phone or computer for the MeshCore app, plus a data-capable USB cable and a supported browser if the radio needs firmware installed.</li>
+            <li>Power for the radio and, ideally, another local user or repeater within range to test with.</li>
+          </ul>
+          <p>Some devices arrive ready to use; others need a battery, enclosure, antenna, or firmware. Compare options in our <a href="hardware.html">hardware guide</a>, then check the seller's current specifications and the <a href="https://flasher.meshcore.io/">official flasher</a> for your exact board before ordering.</p>
+          <div class="notice"><strong>Before powering a radio:</strong><p>Connect an antenna designed for the radio's frequency. Follow the manufacturer's battery and charging instructions.</p></div>
+        </section>
+        <section id="setup">
+          <p class="eyebrow">03 / SET UP</p>
+          <h2>Set up your companion</h2>
+          <ol>
+            <li><strong>Install the app.</strong> Download the MeshCore app for your device from the <a href="https://meshcore.io/#download">official downloads</a>.</li>
+            <li><strong>Check the firmware.</strong> If needed, use the <a href="https://flasher.meshcore.io/">official web flasher</a> on a supported browser. Select your exact board and a companion build matching your connection method, normally Bluetooth (BLE) for a phone. Follow the board-specific instructions.</li>
+            <li><strong>Connect.</strong> Power the radio, open the MeshCore app, and connect to it. Bluetooth pairing and menu names can differ by device and app version.</li>
+            <li><strong>Set your name and radio.</strong> Choose the USA/Canada recommended preset and check the values on the <a href="settings.html">Florida settings</a> page. Your displayed name may be visible to others.</li>
+            <li><strong>Try a message.</strong> Send a brief introduction on the Public channel, or coordinate a test with a nearby operator. Allow time for responses; a quiet channel does not necessarily mean your setup failed.</li>
+          </ol>
+          <div class="notice"><strong>Protect your radio identity.</strong><p>A full erase can remove an existing MeshCore identity. Do not select erase when updating an existing device unless you understand the consequences and have followed the applicable backup instructions.</p></div>
+        </section>
+        <section id="test">
+          <p class="eyebrow">04 / EXPLORE &amp; TROUBLESHOOT</p>
+          <h2>Make your first connection</h2>
+          <p>Start near a window or outside, make sure your antenna is attached, and check that your radio settings match your local community. A repeater or another user must be within radio reach; your phone's Bluetooth connection alone does not mean you have mesh coverage.</p>
+          <p>The <a href="tools.html#health-check">Health Check</a> can help show which selected internet-connected observers heard a test. It is not a complete coverage test: observers only see what their radios hear and report.</p>
+          <p>If you need help, join the <a href="https://discord.com/invite/floridamesh">Florida Mesh Discord</a>. Share your device model, approximate area, firmware, and radio settings; avoid sharing passwords or a precise private location publicly.</p>
+        </section>
+        <section id="privacy">
+          <p class="eyebrow">A NOTE ON SAFETY</p>
+          <h2>Know the limits</h2>
+          <p>Public and hashtag channels should be treated as public: anyone with the channel information can join. Do not assume a message or location is private just because it is sent over radio. Review the current MeshCore documentation for privacy and security details.</p>
+          <p>MeshCore is not a replacement for 911, official alerts, or a tested emergency communications plan. Power, coverage, and delivery can all fail.</p>
+          <p class="source-note">References: <a href="https://meshcore.io/">MeshCore</a>, <a href="https://flasher.meshcore.io/">MeshCore flasher</a>, and <a href="https://areyoumeshingwith.us/docs/meshcore/configuration/">Florida Mesh configuration guide</a>. Reviewed December 11, 2026.</p>
+        </section>
+      </div>
+      <aside class="sidebar" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#how-it-works">How it works</a><a href="#what-you-need">What you'll need</a><a href="#setup">Set up your companion</a><a href="#test">Test &amp; troubleshoot</a><a href="#privacy">Safety &amp; privacy</a></aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>FLORIDA MESHCORE</strong><p>Community-powered communication, across the Sunshine State.</p></div><div class="footer-links"><a href="https://meshcore.io/">Official MeshCore</a><a href="https://discord.com/invite/floridamesh">Florida Mesh Discord</a><a href="https://www.nhc.noaa.gov/">National Hurricane Center</a><a href="https://github.com/Mambo430/CWF-MeshCore">Site source</a></div></div></footer>
+</body>
+</html>

@@ -1,434 +1,136 @@
-/*------------------------------------------
-   Global Reset & Typography
-------------------------------------------*/
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --primary: #0d6efd;          /* Default blue – change to teal if you like */
-  --secondary: #6c757d;
-  --accent: #009688;           /* Gulf‑Coast teal – used for region highlights */
-  --bg: #f8f9fa;
-  --text: #222;
+  color-scheme: light;
+  --ink: #102b38;
+  --muted: #526875;
+  --blue: #123b50;
+  --teal: #007e78;
+  --line: #d7e2e1;
+  --paper: #fff;
+  --pale: #f0f7f5;
 }
 
-html { font-size: 16px; scroll-behavior: smooth; }
-body { font-family: 'Roboto', sans-serif; color: var(--text); line-height: 1.6; background: var(--bg); }
-
-h1, h2, h3 { font-family: 'Montserrat', sans-serif; color: var(--primary); margin-bottom: .5rem; }
-h1 { font-size: 2.8rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.4rem; }
-
-a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-.btn {
-  display: inline-block;
-  padding: .75rem 1.5rem;
-  border-radius: .375rem;
-  font-weight: 600;
-  transition: background .3s, color .3s;
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: #006c69; }
+a:hover { color: #004e4b; }
+a:focus-visible, button:focus-visible { outline: 3px solid #e6a536; outline-offset: 4px; }
+img { max-width: 100%; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em; }
+h1, h2, h3, p { margin-top: 0; }
+h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 1rem; }
+h3 { font-size: 1.3rem; }
+p { margin-bottom: 1rem; }
+li + li { margin-top: .5rem; }
+.container { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 20; top: -5rem; left: 1rem; padding: .5rem 1rem; background: white; }
+.skip-link:focus { top: 1rem; }
+.site-header { background: #fff; border-bottom: 1px solid #e6eeed; }
+.header-inner { width: min(1200px, calc(100% - 3rem)); min-height: 78px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.brand { display: flex; align-items: center; gap: .7rem; color: var(--ink); font-size: .73rem; font-weight: 800; letter-spacing: .12em; line-height: 1.25; text-decoration: none; }
+.brand img { border-radius: 50%; }
+.brand span { max-width: 88px; }
+.brand strong { display: block; color: var(--teal); }
+.site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.8rem; }
+.site-header nav a { color: #284653; text-decoration: none; font-size: .88rem; font-weight: 650; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--teal); }
+.hero { position: relative; overflow: hidden; background: #071d2b url("img/hero.png") center 48% / cover no-repeat; color: white; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 28, 41, .98) 0%, rgba(5, 28, 41, .9) 43%, rgba(5, 28, 41, .28) 100%); }
+.hero-content { position: relative; padding-block: clamp(5rem, 10vw, 9.5rem) 4rem; }
+.hero h1 { max-width: 720px; margin: 1.5rem 0; font-size: clamp(3rem, 6vw, 5.4rem); letter-spacing: -.055em; }
+.hero h1 em { color: #87dac7; font-style: normal; }
+.hero-copy { max-width: 510px; color: #d8e6e9; font-size: 1.14rem; }
+.eyebrow { color: #00726e; font-size: .72rem; font-weight: 800; letter-spacing: .15em; line-height: 1.4; }
+.eyebrow.light { color: #99e2d3; }
+.status-dot { display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: #8be1ca; }
+.hero-footnote { margin: 5rem 0 0; color: #b6c8cf; font-size: .66rem; font-weight: 700; letter-spacing: .11em; }
+.hero-footnote span { color: #81d8c6; padding-inline: .5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; margin-top: 1.5rem; }
+.button { display: inline-flex; gap: 1.5rem; align-items: center; justify-content: center; padding: .85rem 1.2rem; border: 1px solid transparent; border-radius: 4px; font-size: .88rem; font-weight: 750; text-decoration: none; }
+.button-primary { background: #91e0ce; color: #082c36; }
+.button-primary:hover { background: #b2ecdf; color: #082c36; }
+.button-outline { border-color: #9ab6be; color: white; }
+.button-outline:hover { background: rgba(255,255,255,.1); color: white; }
+.button-dark { background: var(--blue); color: white; }
+.button-dark:hover { background: #20546a; color: white; }
+.text-link { color: #00726e; font-weight: 750; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+.intro-band { background: #e6f4f0; border-bottom: 1px solid #d5eae5; }
+.intro-grid { display: grid; grid-template-columns: 1fr 2fr auto; align-items: center; gap: 2rem; padding-block: 1.8rem; }
+.intro-grid p { margin: 0; }
+.section { padding-block: clamp(4rem, 7vw, 6rem); }
+.section-tinted { background: #f3f8f6; }
+.section-heading { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+.section-heading > p, .section-heading > div > p:not(.eyebrow) { color: var(--muted); max-width: 480px; }
+.card-grid { display: grid; gap: 1rem; }
+.card-grid.three { grid-template-columns: repeat(3, 1fr); }
+.card-grid.two { grid-template-columns: repeat(2, 1fr); }
+.card { border: 1px solid var(--line); background: white; border-radius: 6px; padding: 1.6rem; }
+.path-card { min-height: 245px; display: flex; flex-direction: column; align-items: flex-start; }
+.path-card p { color: var(--muted); }
+.path-card .text-link { margin-top: auto; }
+.card-number { color: var(--teal); font-size: .68rem; font-weight: 800; letter-spacing: .13em; margin-bottom: 2rem; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 7rem); }
+.lead { font-size: 1.2rem; color: #284653; }
+.fact-list > div { display: flex; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.fact-list > div:first-child { padding-top: 0; }
+.fact-list span { color: var(--teal); font-size: .8rem; font-weight: 800; }
+.fact-list p { margin: 0; color: var(--muted); }
+.fact-list strong { color: var(--ink); }
+.notice { border-left: 4px solid #d99a31; background: #fbf5e9; padding: 1.2rem 1.5rem; margin-bottom: 4rem; }
+.notice p { margin: .3rem 0 0; }
+.site-footer { background: #092b3a; color: #e6f2f1; padding-block: 3rem; }
+.footer-inner { display: flex; justify-content: space-between; gap: 2rem; }
+.footer-inner strong { font-size: .85rem; letter-spacing: .1em; }
+.footer-inner p { color: #b8ced1; font-size: .9rem; margin-top: .5rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-content: flex-start; }
+.footer-links a { color: #d5e8e5; font-size: .85rem; }
+.page-hero { padding-block: 4rem; background: #edf6f3; border-bottom: 1px solid #dcebe7; }
+.page-hero h1 { max-width: 850px; font-size: clamp(2.7rem, 5vw, 4.2rem); margin-bottom: 1rem; }
+.page-hero .lead { max-width: 700px; }
+.breadcrumbs { font-size: .82rem; margin-bottom: 2rem; }
+.content-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 4rem; align-items: start; padding-block: 3.5rem 5rem; }
+.prose { min-width: 0; }
+.prose section + section { margin-top: 3.5rem; }
+.prose h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
+.prose h3 { margin-top: 1.8rem; }
+.prose p, .prose li { max-width: 72ch; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose .notice { margin: 1.5rem 0; }
+.sidebar { border-left: 1px solid var(--line); padding-left: 1.4rem; }
+.sidebar strong { font-size: .75rem; letter-spacing: .12em; }
+.sidebar a { display: block; margin-top: .7rem; font-size: .9rem; text-decoration: none; }
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+.table-wrap:focus-visible, pre:focus-visible { outline: 3px solid #e6a536; outline-offset: 3px; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--pale); font-size: .85rem; }
+code { background: #edf4f2; padding: .1rem .25rem; border-radius: 3px; overflow-wrap: anywhere; }
+pre { overflow-x: auto; padding: 1rem 1.2rem; background: #edf4f2; border: 1px solid var(--line); border-radius: 4px; line-height: 1.6; }
+pre code { padding: 0; overflow-wrap: normal; }
+.tag { display: inline-block; color: #006b63; background: #e5f5ee; border-radius: 99px; padding: .2rem .65rem; font-size: .7rem; font-weight: 800; letter-spacing: .05em; }
+.tool-card h2 { font-size: 1.6rem; margin-top: 1rem; }
+.tool-card .text-link { display: inline-block; margin-top: .5rem; }
+.source-note { color: var(--muted); font-size: .86rem; }
+.topic-search label { display: block; font-weight: 750; margin-bottom: .35rem; }
+.topic-search input { width: min(100%, 38rem); border: 1px solid #718a91; border-radius: 4px; padding: .8rem; font: inherit; }
+.topic-search input:focus-visible { outline: 3px solid #e6a536; outline-offset: 3px; }
+.topic-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .75rem; }
+.topic-list li + li { margin-top: 0; }
+.topic-list li { padding: 1rem 1.25rem; }
+.topic-list p { color: var(--muted); margin: .25rem 0 0; }
+@media (max-width: 760px) {
+  .header-inner { width: min(100% - 2rem, 1200px); padding-block: .8rem; align-items: flex-start; flex-direction: column; gap: .7rem; }
+  .site-header nav { gap: .45rem 1rem; }
+  .site-header nav a { font-size: .82rem; }
+  .container { width: min(100% - 2rem, 1120px); }
+  .hero::before { background: linear-gradient(90deg, rgba(5,28,41,.96), rgba(5,28,41,.72)); }
+  .hero-footnote { margin-top: 3rem; line-height: 2; }
+  .intro-grid, .section-heading, .split, .content-layout { grid-template-columns: 1fr; gap: 1.4rem; }
+  .card-grid.three, .card-grid.two { grid-template-columns: 1fr; }
+  .path-card { min-height: 200px; }
+  .sidebar { order: -1; border-left: 0; border-bottom: 1px solid var(--line); padding: 0 0 1.5rem; }
+  .sidebar a { display: inline-block; margin-right: 1rem; }
+  .footer-inner { flex-direction: column; }
 }
-.btn.primary { background: var(--primary); color: #fff; }
-.btn.primary:hover { background: #0b5ed7; }
-
-.btn.secondary { background: var(--secondary); color: #fff; }
-.btn.secondary:hover { background: #5c636a; }
-
-/*------------------------------------------
-   Navbar
-------------------------------------------*/
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: .75rem 1.5rem;
-  background: #fff;
-  border-bottom: 1px solid #e9ecef;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.logo { font-size: 1.25rem; font-weight: 700; }
-.nav-links { list-style: none; display: flex; gap: 1.25rem; }
-.nav-links a { color: #333; font-weight: 500; }
-.nav-links a:hover { color: var(--primary); }
-.github-btn { margin-left: 1rem; }
-
-/* ────────────────────────────────────────────────────────────────
-   Mobile‑ready Navbar (hamburger & dropdown)
-──────────────────────────────────────────────────────────────── */
-
- /* 1️⃣  The hidden checkbox that drives the toggle */
- .nav-toggle {
-   display: none;                 /* we’ll hide it – only its checked state matters */
- }
-
- /* 2️⃣  The hamburger icon – hidden on desktop, shown on mobile */
- .menu-icon {
-   display: none;                 /* desktop: hidden */
-   flex-direction: column;        /* stack three bars */
-   gap: 0.15rem;                  /* space between bars */
-   cursor: pointer;
- }
-
- .menu-icon span {
-   display: block;
-   width: 25px;
-   height: 2px;
-   background: #333;
-   transition: transform 0.3s ease, opacity 0.3s ease;
- }
-
- /* 3️⃣  Responsive rules – mobile (≤ 768px) */
- @media (max-width: 768px) {
-   /* Hide the normal horizontal menu */
-   .nav-links {
-     position: absolute;
-     top: 100%;              /* below the navbar */
-     left: 0;
-     right: 0;
-     background: #fff;
-     flex-direction: column;
-     gap: 0;                 /* links stacked vertically */
-     display: none;          /* collapsed by default */
-     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-   }
-
-   /* Show the hamburger icon */
-   .menu-icon {
-     display: flex;
-   }
-
-   /* When the checkbox is checked – show the menu */
-   .nav-toggle:checked ~ .nav-links {
-     display: flex;
-   }
-
-   /* Optional: turn the bars into an “X” when menu is open */
-   .nav-toggle:checked ~ .menu-icon span:nth-child(1) {
-     transform: rotate(45deg) translate(5px, 5px);
-   }
-   .nav-toggle:checked ~ .menu-icon span:nth-child(2) {
-     opacity: 0;
-   }
-   .nav-toggle:checked ~ .menu-icon span:nth-child(3) {
-     transform: rotate(-45deg) translate(5px, -5px);
-   }
- }
-
-/*------------------------------------------
-   Hero
-------------------------------------------*/
-/*.hero {
-  height: 65vh; min-height: 400px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 0 1rem;
-}
-.hero-content h1 { font-size: 3rem; margin-bottom: 1rem; }
-.hero-content p { font-size: 1.25rem; margin-bottom: 1.5rem; }*/
-
-.hero {
-  /* Height can be fixed or viewport‑based */
-  height: 60vh;             /* adjust as needed */
-  background-image: url('img/hero.png');
-  background-size: cover;    /* cover entire area */
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;       /* for overlay positioning */
-  color: #fff;              /* default text color on image */
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 0 1rem;
-}
-
-.hero-overlay {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  text-align:center;
-  padding: 0 1rem;
-}
-.hero-content h1 { font-size: 3rem; margin-bottom: 1rem; }
-.hero-content p { font-size: 1.25rem; margin-bottom: 1.5rem; }
-
-/*------------------------------------------
-   Sections
-------------------------------------------*/
-.section { max-width: 960px; margin: 4rem auto; padding: 0 1rem; }
-.section h2 { text-align: center; margin-bottom: 1.5rem; }
-
-.features .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-}
-.features article {
-  background: #fff; padding: 1.5rem;
-  border-radius: .5rem; box-shadow: 0 2px 6px rgba(0,0,0,.1);
-  text-align: center;
-}
-.features article i { font-size: 2.5rem; color: var(--primary); margin-bottom: .75rem; }
-
-.region-map img { width: 100%; border-radius: .5rem; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
-.region-list { list-style: disc inside; margin-top: 1rem; }
-
-.region-link {
-  color:#0054c8;          /* same as your primary link colour */
-  text-decoration:none;
-}
-.region-link:hover {
-  text-decoration:underline;
-}
-
-.cta-grid { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
-
-/*------------------------------------------
-   Footer
-------------------------------------------*/
-footer {
-  background: #343a40; color: #adb5bd;
-  padding: 1.5rem 1rem; text-align: center;
-}
-footer a { color: #fff; }
-footer a:hover { color: #ffc107; }
-
-/*------------------------------------------
-   Responsive Tweaks
-------------------------------------------*/
-@media (max-width: 768px) {
-  .hero-content h1 { font-size: 2.5rem; }
-  .hero-content p { font-size: 1.15rem; }
-}
-
-#faq hr {
-  margin: 1.5rem 0;
-  border: 0;
-  border-top: 1px solid #eee;
-}
-
-.map-links a {
-  margin: 0 .5rem;
-}
-
-.roles-list li {
-  margin-bottom: 0.75rem;
-}
-
-.radio-settings th, .radio-settings td {
-  border: 1px solid #ddd;
-  padding: 8px;
-}
-
-.radio-settings th {
-  background: #f5f5f5;
-}
-
-/* Section headline */
-#member-projects h2 {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-/* Project card styles */
-.project-list li h3 a {
-  font-size: 1.2rem;
-  color:#0054c8;
-  text-decoration:none;
-}
-.project-list li h3 a:hover {
-  text-decoration:underline;
-}
-
-.project-list li p {
-  margin-top: .5rem;
-  color:#444;
-}
-
-/* ------------------------------------------------------------------
-   Section headline
-   ------------------------------------------------------------------*/
-#mqtt-config h2 {
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-}
-
-/* ------------------------------------------------------------------
-   Pre‑formatted code block
-   ------------------------------------------------------------------*/
-.code-block {
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 1rem;
-  overflow-x: auto;
-  font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
-  font-size: 0.95rem;
-  white-space: pre-wrap;   /* keeps line‑breaks but allows wrap if the viewport is narrow */
-}
-
-/* ─────────────────────────────────────────────────────────────────────
-   Mobile Navbar – right‑aligned dropdown, centered links
-──────────────────────────────────────────────────────────────────── */
-
-@media (max-width: 768px) {
-  /* Hide the regular horizontal list */
-  .nav-links {
-    display: none;                /* collapsed by default */
-    position: absolute;
-    top: 100%;                    /* just below the navbar */
-    right: 0;                     /* align to the right edge of the navbar */
-    background: #fff;
-    flex-direction: column;
-    align-items: center;          /* center each link horizontally */
-    min-width: 200px;             /* adjust as needed */
-    box-shadow: 0 4px 8px rgba(0,0,0,.1);
-    z-index: 101;                 /* above the button */
-  }
-
-  /* Show the menu when the checkbox is checked */
-  .nav-toggle:checked ~ .nav-links {
-    display: flex;
-  }
-
-  /* Links inside the dropdown – keep them centered */
-  .nav-links a {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    text-align: center;
-    color: #333;
-  }
-  .nav-links a:hover {
-    color: var(--primary);
-  }
-
-  /* Hamburger icon stays in the normal flow – after the star */
-  .menu-icon {
-    display: flex;                /* show on mobile */
-  }
-
-  /* Optional: keep the X‑animation for the hamburger bars */
-  .nav-toggle:checked ~ .menu-icon span:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
-  .nav-toggle:checked ~ .menu-icon span:nth-child(2) {
-    opacity: 0;
-  }
-  .nav-toggle:checked ~ .menu-icon span:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-  }
-}
-
-/* ---------- Back‑to‑Top button ----------
-   Keeps it out of the normal flow and shows it on scroll */
-.back-to-top {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  z-index: 200;                    /* above the dropdown */
-  background: var(--primary);
-  color: #fff;
-  border: none;
-  border-radius: .375rem;
-  padding: .5rem .75rem;
-  font-size: 1rem;
-  cursor: pointer;
-  opacity: 0;                      /* hidden by default */
-  visibility: hidden;              /* screen‑reader friendly */
-  transition: opacity .3s ease, transform .3s ease;
-  transform: translateY(20px);      /* subtle slide‑up */
-  box-shadow: 0 4px 8px rgba(0,0,0,.15);
-}
-
-/* Hover/focus state */
-.back-to-top:hover,
-.back-to-top:focus {
-  background: var(--primary);
-  transform: translateY(0);
-}
-
-/* When the button has the “show” class it becomes visible */
-.back-to-top.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-/* ── Navbar logo ── */
-.logo {
-  display: flex;          /* Align image & text side‑by‑side */
-  align-items: center;    /* Vertically centre them */
-  gap: 0.5rem;            /* Space between image & text */
-  font-weight: 700;       /* Your existing style */
-  font-size: 1.2rem;      /* Adjust if you need */
-}
-
-.logo img {
-  height: 2.2rem;         /* Keep the image small & tidy */
-  width: auto;            /* Preserve aspect ratio */
-  object-fit: contain;
-}
-
-/* ── Mobile‑specific tweak ── */
-@media (max-width: 480px) {
-  .logo img {
-    height: 1.6rem;       /* Smaller on tiny screens */
-  }
-}
-
-/* ── Badges ── */
-.badge {
-  display: inline-block;
-  padding: .25em .6em;
-  font-size: .75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  border-radius: .2rem;
-  vertical-align: middle;
-  margin-left: .4rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.badge-new {
-  background: #e0f7fa;   /* light teal – feel free to use your brand color */
-  color: #00695c;        /* dark teal for contrast */
-  border: 1px solid #00695c;
-}
-
-/* ── Section styling to set it apart ── */
-#participate {
-  background: #f9fafb;          /* subtle light gray */
-  border-left: 4px solid #00838f; /* brand accent stripe */
-  padding: 2rem 1.5rem;
-}
-
-/* ── New‑instructions paragraph styling ── */
-.new-instructions {
-  font-weight: 600;
-  color: #004d40;                /* dark teal for emphasis */
-  margin-bottom: 1rem;
-}
-
-/* ── Optional: keep legacy links collapsed by default ── */
-#legacy-wardrive[hidden] {
-  display: none;
-}
-
-/* 1️⃣  Map‑links container – flex layout */
-.map-links {
-  display: flex;               /* makes the <a>s flex items */
-  flex-wrap: wrap;             /* wrap to a new line when needed */
-  justify-content: center;     /* keep the row centered */
-  margin-top: 1.5rem;          /* move the block away from the map */
-  gap: 0.75rem;                /* space between every button */
-  /* optional: a maximum width for the container */
-  max-width: 100%;
-}
-
-/* 2️⃣  Button styling (you already have .btn.secondary) – just a tiny tweak */
-.btn.secondary {
-  white-space: nowrap;         /* keep the text on one line */
-  /* optional: set a min‑width so the buttons are more even */
-  min-width: 120px;
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

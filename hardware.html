@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare MeshCore radios and antenna options for Florida.">
+  <title>Hardware guide | Florida MeshCore</title>
+  <link rel="icon" href="img/flmc_logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Florida MeshCore home"><img src="img/flmc_logo.png" alt="" width="44" height="44"><span>FLORIDA <strong>MESHCORE</strong></span></a>
+    <nav aria-label="Main navigation"><a href="get-started.html">Start here</a><a href="hardware.html" aria-current="page">Hardware</a><a href="settings.html">Florida settings</a><a href="guides.html">Operator guides</a><a href="tools.html">Maps &amp; tools</a><a href="community.html">Community</a><a href="find.html">Find information</a></nav>
+  </div></header>
+  <main id="main">
+    <div class="page-hero"><div class="container">
+      <p class="breadcrumbs"><a href="index.html">Home</a> / Hardware</p>
+      <p class="eyebrow">CHOOSE YOUR RADIO</p>
+      <h1>Find the right fit.</h1>
+      <p class="lead">Start with how you want to use the mesh. These are practical examples, not an exhaustive list or a ranking of every device.</p>
+    </div></div>
+    <div class="container content-layout">
+      <div class="prose">
+        <section id="before-buying">
+          <h2>Before you buy</h2>
+          <ul>
+            <li><strong>Choose the right band.</strong> Buy a US 915 MHz / 902–928 MHz version whose radio and antenna cover Florida's <a href="settings.html">910.525 MHz setting</a>. Other regional variants will not necessarily work.</li>
+            <li><strong>Check the role and firmware.</strong> Companion radios normally pair with a phone; repeaters are infrastructure; standalone devices need compatible standalone firmware. Some products ship with Meshtastic and must be flashed for MeshCore.</li>
+            <li><strong>Check what's included.</strong> An antenna, battery, case, USB data cable, charger, or solar equipment may be separate. Verify battery connector polarity and use the manufacturer's instructions.</li>
+            <li><strong>Confirm the exact model and revision</strong> in the <a href="https://flasher.meshcore.io/">MeshCore flasher</a> and, for observers, the <a href="https://observer.gessaman.com/">Observer flasher</a>. Features vary by firmware and hardware.</li>
+          </ul>
+          <p>Prices, stock, and firmware change. Manufacturer links below let you check current options; shipping and taxes may be extra. No device guarantees a particular range.</p>
+        </section>
+        <section id="ready">
+          <span class="tag">EASY FIRST COMPANION</span><h2>Seeed Wio Tracker L1 Pro</h2>
+          <p>A ready-to-use choice for someone who wants a phone-connected radio without assembling a board. Seeed's MeshCore edition lists companion firmware, a case, antenna, and rechargeable battery.</p>
+          <p><strong>Tradeoff:</strong> It is larger than a card-style tracker and still needs a phone or compatible client for messaging. Confirm the MeshCore edition and included parts when ordering.</p>
+          <p><a class="text-link" href="https://www.seeedstudio.com/Wio-Tracker-L1-Pro-for-Meshcore-p-6717.html">Seeed product and purchase page ↗</a></p>
+        </section>
+        <section id="compact">
+          <span class="tag">SLIM CARRY</span><h2>Seeed SenseCAP T1000-E</h2>
+          <p>The MeshCore edition is a card-style companion with a sealed case and internal antenna. At the manufacturer's listed 85 × 55 × 6.5 mm, it is the slimmest enclosed option in this selection.</p>
+          <p><strong>Tradeoff:</strong> Its internal antenna is less flexible to change than an external antenna, it uses a magnetic charging cable, and messaging requires a compatible client. Check the listing for the MeshCore version.</p>
+          <p><a class="text-link" href="https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-MeshCore-p-7048.html">Seeed product and purchase page ↗</a></p>
+        </section>
+        <section id="versatile">
+          <span class="tag">MODULAR &amp; VERSATILE</span><h2>RAK WisBlock RAK4631 kit</h2>
+          <p>A modular board and baseboard for people who want to experiment with different enclosures, power arrangements, or supported modules. It can be a starting point for a companion or a carefully designed fixed installation.</p>
+          <p><strong>Tradeoff:</strong> More assembly and parts selection are involved. The linked kit is sold for Meshtastic; install the correct MeshCore firmware for the exact board and role. Check the selected baseboard, antenna, battery, and enclosure before ordering.</p>
+          <p><a class="text-link" href="https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit">RAK kit and purchase options ↗</a> · <a href="https://flasher.meshcore.io/rak-wisblock-wismesh-rak-4631/">MeshCore flasher</a></p>
+        </section>
+        <section id="developer">
+          <span class="tag">DEVELOPER BOARD</span><h2>Heltec WiFi LoRa 32 V3</h2>
+          <p>A widely used ESP32-S3 development board with LoRa, Wi-Fi, Bluetooth, USB, and a small display. It is a useful option for developers and supported Wi-Fi observer projects.</p>
+          <p><strong>Tradeoff:</strong> It is a bare board, not a finished weatherproof radio. Check the selected 915 MHz variant and purchase any needed antenna, case, battery, and cables separately. Hardware Wi-Fi support does not mean every firmware build enables Wi-Fi.</p>
+          <p><a class="text-link" href="https://heltec.org/project/wifi-lora-32-v3/">Heltec specifications and purchase options ↗</a> · <a href="https://flasher.meshcore.io/heltec-v3/">MeshCore flasher</a></p>
+        </section>
+        <section id="standalone">
+          <span class="tag">NO PHONE FOR MESSAGING</span><h2>LilyGO T-Deck Plus</h2>
+          <p>A handheld with a screen and keyboard for those who want a standalone interface. MeshCore's hardware list identifies the T-Deck Plus as a standalone device using Ripple firmware.</p>
+          <p><strong>Tradeoff:</strong> It is larger than a phone companion. Select the 915 MHz version and confirm current firmware, support, and included accessories before buying; standalone functionality depends on the firmware.</p>
+          <p><a class="text-link" href="https://www.lilygo.cc/products/t-deck-plus">LilyGO product and purchase page ↗</a> · <a href="https://meshcore.io/#hardware">MeshCore hardware list</a></p>
+        </section>
+        <section id="repeater">
+          <span class="tag">OUTDOOR REPEATER</span><h2>Seeed SenseCAP Solar Node P1 Pro</h2>
+          <p>A purpose-built solar option sold with MeshCore repeater firmware. It is intended for a fixed installation rather than as an everyday phone companion.</p>
+          <p><strong>Tradeoff:</strong> A finished unit still needs thoughtful site selection, safe mounting, weather and battery maintenance, and configuration. Confirm the radio band, battery, and antenna included with your order. Coordinate a location with local operators before installing.</p>
+          <p><a class="text-link" href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshcore-p-6741.html">Seeed product and purchase page ↗</a> · <a href="guides.html#repeater">Repeater setup</a></p>
+        </section>
+        <section id="antennas">
+          <p class="eyebrow">ANTENNAS &amp; ACCESSORIES</p><h2>Choose an antenna</h2>
+          <p>These examples cover portable radios and fixed installations. An antenna advertised for LoRaWAN, Meshtastic, Helium, or Wi-Fi HaLow can be suitable for MeshCore radio use if its <strong>frequency, impedance, connector, and installation</strong> match. The antenna does not make those networks interoperable.</p>
+          <h3>Before ordering</h3>
+          <ul>
+            <li><strong>Frequency:</strong> Check the listed operating range includes Florida's <a href="settings.html#radio">910.525 MHz</a>. A product marked only 868 MHz may not cover it; a “915 MHz” label alone is not a full specification.</li>
+            <li><strong>Connector:</strong> Verify connector type, gender, and center contact on both the antenna and radio. SMA and RP-SMA are different; N-type and small U.FL/IPEX connectors also require the correct mating cable or adapter. Do not force a fit.</li>
+            <li><strong>Pattern and gain:</strong> An omnidirectional antenna is a practical starting point for communicating in multiple directions. Higher dBi does not guarantee better coverage: its radiation pattern, placement, terrain, and nearby obstacles matter. Directional antennas need careful aiming and serve a narrower area.</li>
+            <li><strong>Cable and power:</strong> Use a compatible 50-ohm antenna system and keep feedline as short as practical; cable and adapters introduce loss. Account for antenna gain and cable loss when checking applicable FCC limits, equipment certification, and exposure requirements.</li>
+            <li><strong>Mounting:</strong> For outdoor use, check wind and weather ratings, support the cable and connectors, weatherproof exposed connections, and plan appropriate grounding and lightning protection with a qualified installer. Never install near power lines or during storms.</li>
+          </ul>
+          <div class="notice"><strong>Protect your radio.</strong><p>Turn it off before changing antennas and do not transmit with the antenna disconnected. Radios with internal antennas, such as the T1000-E, are not simple external-antenna upgrades.</p></div>
+          <h3>Options to explore</h3>
+          <div class="table-wrap" role="region" aria-label="Antenna options table" tabindex="0"><table>
+            <thead><tr><th scope="col">Option</th><th scope="col">Use and specifications</th><th scope="col">What to check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://www.data-alliance.net/915mhz-antenna-omnidirectional-2dbi-w-rp-sma-or-sma/">Data Alliance 2 dBi whip</a></th><td>Compact omnidirectional option; seller lists 902–928 MHz and SMA or RP-SMA choices.</td><td>Select the connector variant that mates with your radio. <a href="https://www.data-alliance.net/lora-lorawan-gear/">Browse LoRa gear</a>.</td></tr>
+              <tr><th scope="row"><a href="https://muzi.works/products/alfa-outdoor-antenna">Muzi Works ALFA outdoor antenna</a></th><td>Compact outdoor omni; listed as 902–928 MHz, 5 dBi, and N-male.</td><td>Requires a matching N-female connection and suitable cable to your radio. <a href="https://muzi.works/collections/all">Browse Muzi Works</a>.</td></tr>
+              <tr><th scope="row"><a href="https://www.alfa.com.tw/products/aoa-8696-3acm">ALFA AOA-8696-3ACM</a></th><td>Outdoor omnidirectional antenna; ALFA lists an 868–960 MHz operating range.</td><td>Confirm connector, cable, mounting hardware, and current specifications with the seller. <a href="https://www.alfa.com.tw/collections/antenna-lora-halow">Browse ALFA antennas</a>.</td></tr>
+              <tr><th scope="row"><a href="https://store.rokland.com/products/5-8-dbi-n-male-omni-outdoor-915-mhz-antenna-large-profile-32-height-for-helium-rak-miner-2-nebra-indoor-bobcat">Rokland outdoor omni</a></th><td>Fiberglass fixed-site option; listed as 860–930 MHz, 5.1–5.8 dBi, and N-male.</td><td>Its larger size and narrower vertical pattern may not suit every site; the pole and matching coax may be separate. <a href="https://store.rokland.com/collections/802-11ah-wi-fi-halow">Browse Rokland options</a>.</td></tr>
+              <tr><th scope="row"><a href="https://www.cometantenna.com/product/coment-kp-20-900-930mhz-base-repeater-antenna/">Comet KP-20</a></th><td>Base/repeater antenna listed for 900–930 MHz.</td><td>The linked page does not specify connector or gain; confirm those and the mounting requirements with a <a href="https://www.cometantenna.com/dealers/">Comet dealer</a> before buying.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Specifications, prices, and availability can change. These are examples to investigate, not tested range guarantees or endorsements. Check current product details and ask the <a href="https://discord.com/invite/floridamesh">Florida community</a> about local experience.</p>
+          <p class="source-note">Product information reviewed December 11, 2026 against the linked vendor and manufacturer pages. Installation and regulatory requirements depend on the complete system.</p>
+        </section>
+        <section id="next">
+          <h2>Still deciding?</h2>
+          <p>For a first radio, prioritize a complete companion and a nearby person to test with. For an observer, check Wi-Fi and firmware support first. Ask the <a href="https://discord.com/invite/floridamesh">Florida Mesh community</a> about current availability and local experience.</p>
+          <p class="source-note">Product descriptions and links reviewed December 11, 2026 against the linked manufacturer pages and <a href="https://meshcore.io/#hardware">official MeshCore hardware list</a>. We do not have sales data to rank overall popularity or claim a device is the smallest on the market.</p>
+        </section>
+      </div>
+      <aside class="sidebar" aria-label="On this page"><strong>ON THIS PAGE</strong><a href="#before-buying">Before buying</a><a href="#ready">Easy first companion</a><a href="#compact">Slim carry</a><a href="#versatile">Modular &amp; versatile</a><a href="#developer">Developer board</a><a href="#standalone">Standalone</a><a href="#repeater">Outdoor repeater</a><a href="#antennas">Antennas &amp; accessories</a></aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>FLORIDA MESHCORE</strong><p>Community-powered communication, across the Sunshine State.</p></div><div class="footer-links"><a href="https://meshcore.io/">Official MeshCore</a><a href="https://discord.com/invite/floridamesh">Florida Mesh Discord</a><a href="https://www.nhc.noaa.gov/">National Hurricane Center</a><a href="https://github.com/Mambo430/CWF-MeshCore">Site source</a></div></div></footer>
+</body>
+</html>
