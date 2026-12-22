@@ -21,6 +21,8 @@ Edit the relevant file in GitHub or locally. The navigation and footer are share
 
 When adding or changing a guide, update its entry in `find.html` with a descriptive title, summary, and relevant `data-keywords`. Search filters these entries rather than indexing every word on the site; the directory remains browsable without JavaScript.
 
+Keep `sitemap.xml` and page canonical and Open Graph URLs aligned with the production URLs. Cloudflare redirects `.html` page URLs to extensionless URLs; `find.html` is intentionally excluded from the sitemap and marked `noindex`.
+
 Run the search behavior tests with `node --test tests/search.test.js` when Node.js is available. The website itself does not require Node.js.
 
 ## Preview and publish
