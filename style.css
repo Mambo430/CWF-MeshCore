@@ -34,7 +34,7 @@ li + li { margin-top: .5rem; }
 .site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.8rem; }
 .site-header nav a { color: #284653; text-decoration: none; font-size: .88rem; font-weight: 650; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--teal); }
-.hero { position: relative; overflow: hidden; background: #071d2b url("img/hero.png") center 48% / cover no-repeat; color: white; }
+.hero { position: relative; overflow: hidden; background: #071d2b url("img/hero.webp") center 48% / cover no-repeat; color: white; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 28, 41, .98) 0%, rgba(5, 28, 41, .9) 43%, rgba(5, 28, 41, .28) 100%); }
 .hero-content { position: relative; padding-block: clamp(5rem, 10vw, 9.5rem) 4rem; }
 .hero h1 { max-width: 720px; margin: 1.5rem 0; font-size: clamp(3rem, 6vw, 5.4rem); letter-spacing: -.055em; }
